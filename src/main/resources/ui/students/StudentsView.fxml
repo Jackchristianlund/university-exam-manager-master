@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Author: Sondre Hall Jenssen -->
+
+<VBox fx:id="root"
+      xmlns="http://javafx.com/javafx/21.0.0"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.StudentsController"
+      spacing="8">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <!-- Toolbar host (injected by controller via TableToolbar) -->
+    <HBox fx:id="toolbarHost" spacing="10"/>
+
+    <!-- Pager -->
+    <HBox fx:id="pagerHost" spacing="10">
+        <children>
+            <Button fx:id="btnPrev" text="Prev"/>
+            <Button fx:id="btnNext" text="Next"/>
+            <Label fx:id="pageInfoLabel" text="Page 1 of 1 (0 total)"/>
+        </children>
+    </HBox>
+
+    <!-- Students table -->
+    <TableView fx:id="studentsTable">
+        <columns>
+            <TableColumn fx:id="colUsername" text="Username"  sortable="true" />
+            <TableColumn fx:id="colFirst"    text="First Name" sortable="true" />
+            <TableColumn fx:id="colLast"     text="Last Name"  sortable="true" />
+            <TableColumn fx:id="colEmail"    text="Email"      sortable="true" />
+        </columns>
+    </TableView>
+
+    <!-- Academic data for the selected student -->
+    <TabPane>
+        <tabs>
+            <Tab text="Courses" closable="false">
+                <content>
+                    <VBox spacing="6">
+                        <padding>
+                            <Insets top="10" right="10" bottom="10" left="10"/>
+                        </padding>
+                        <TableView fx:id="coursesTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colCourseCode"  text="Course Code" />
+                                <TableColumn fx:id="colCourseTitle" text="Course Title" />
+                                <TableColumn fx:id="colCourseCredits" text="Credits" />
+                                <TableColumn fx:id="colEnrollmentDate" text="Enrolled" />
+                            </columns>
+                        </TableView>
+                        <HBox spacing="8">
+                            <Button fx:id="btnEnrollCourse" text="Enroll in course" />
+                            <Button fx:id="btnRemoveCourse" text="Remove from course" />
+                        </HBox>
+                    </VBox>
+                </content>
+            </Tab>
+            <Tab text="Exams" closable="false">
+                <content>
+                    <VBox spacing="6">
+                        <padding>
+                            <Insets top="10" right="10" bottom="10" left="10"/>
+                        </padding>
+                        <TableView fx:id="examsTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colExamCourse" text="Course" />
+                                <TableColumn fx:id="colExamDate"   text="Exam date" />
+                                <TableColumn fx:id="colExamGrade"  text="Grade" />
+                                <TableColumn fx:id="colExamStatus" text="Status" />
+                            </columns>
+                        </TableView>
+                        <HBox spacing="8">
+                            <Button fx:id="btnRegisterExam" text="Register for exam" />
+                            <Button fx:id="btnWithdrawExam" text="Withdraw from exam" />
+                            <Button fx:id="btnSetGrade" text="Set/Update grade" />
+                            <Button fx:id="btnRemoveGrade" text="Remove grade" />
+                        </HBox>
+                    </VBox>
+                </content>
+            </Tab>
+        </tabs>
+    </TabPane>
+</VBox>

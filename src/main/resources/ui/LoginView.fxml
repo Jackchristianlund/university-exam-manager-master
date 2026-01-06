@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Author: Sondre Hall Jenssen -->
+
+<!--
+Login view for the University Exam Manager application.
+
+Responsibilities:
+- Provide username and password input fields
+- Trigger login and open self-signup screen
+- Display error messages from the controller
+
+Notes:
+- UI events are handled in LoginController
+- Fields are injected with @FXML
+-->
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ui.LoginController"
+      spacing="12" alignment="CENTER">
+
+    <!-- Outer padding around content -->
+    <padding>
+        <Insets top="24" right="24" bottom="24" left="24"/>
+    </padding>
+
+    <!-- Application title -->
+    <Label text="University Exam Manager"
+           style="-fx-font-size:18; -fx-font-weight:bold;"/>
+
+    <!-- Input grid: username + password -->
+    <GridPane hgap="8" vgap="8" alignment="CENTER">
+
+        <!-- Username field -->
+        <Label text="Username:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="usernameField"
+                   promptText="e.g. admin"
+                   GridPane.rowIndex="0" GridPane.columnIndex="1"
+                   prefWidth="220"/>
+
+        <!-- Password field -->
+        <Label text="Password:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <PasswordField fx:id="passwordField"
+                       promptText="••••••"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <!-- Submit login request -->
+    <Button text="Log in" onAction="#handleLogin" defaultButton="true"/>
+
+    <!-- Navigate to account creation -->
+    <Hyperlink text="Click here to create user" onAction="#handleOpenSignup"/>
+
+    <!-- Error message area controlled by LoginController -->
+    <Label fx:id="errorLabel" textFill="red"/>
+</VBox>

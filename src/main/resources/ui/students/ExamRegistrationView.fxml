@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Author: Jack Christian Lund -->
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.ExamRegistrationController"
+      spacing="10" style="-fx-padding: 10;">
+
+    <Label text="Exam Registration" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+    
+    <Label text="Register for exams in your enrolled courses" style="-fx-font-size: 12px;"/>
+
+    <!-- Toolbar -->
+    <HBox fx:id="toolbarHost" spacing="5" style="-fx-alignment: center-left;"/>
+
+    <!-- Exams Table -->
+    <TableView fx:id="examsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="courseColumn" text="Course" prefWidth="250"/>
+            <TableColumn fx:id="examDateColumn" text="Exam Date" prefWidth="130"/>
+            <TableColumn fx:id="roomColumn" text="Room" prefWidth="130"/>
+            <TableColumn fx:id="statusColumn" text="Status" prefWidth="150"/>
+            <TableColumn fx:id="gradeColumn" text="Grade" prefWidth="80"/>
+        </columns>
+    </TableView>
+
+</VBox>

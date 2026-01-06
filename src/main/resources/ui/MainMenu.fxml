@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.geometry.Insets?>
+
+<!-- Author: Sondre Hall Jenssen -->
+
+<!--
+Main menu view displayed after successful login.
+
+Responsibilities:
+- Provide navigation buttons (admin-only items included)
+- Display "username (ROLE)" from the current session
+- Host dynamic content in the center area (swapped by controller)
+
+Notes:
+- Button visibility for admin-only features is controlled in MainMenuController
+- Logout triggers a return to the LoginView
+-->
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui.MainMenuController"
+            prefWidth="1600" prefHeight="600">
+
+    <!-- Top navigation bar -->
+    <top>
+        <VBox spacing="0">
+            <children>
+                <HBox spacing="8">
+                    <children>
+
+                        <!-- Navigation buttons (role-based visibility) -->
+                        <Button fx:id="btnDashboard" text="Dashboard"         onAction="#showDashboard"/>
+                        <!-- Admin buttons -->
+                        <Button fx:id="btnTeachers"  text="Manage Teachers"   onAction="#showTeachers"/>
+                        <Button fx:id="btnStudents"  text="Manage Students"   onAction="#showStudents"/>
+                        <Button fx:id="btnCourses"   text="Manage Courses"    onAction="#showCourses"/>
+                        <Button fx:id="btnRooms"     text="Manage Rooms"      onAction="#showRooms"/>
+                        <Button fx:id="btnExams"     text="Manage Exams"      onAction="#showExams"/>
+                        <!-- Teacher buttons -->
+                        <Button fx:id="btnEnterGrades" text="Enter Grades"    onAction="#showEnterGrades"/>
+                        <!-- Student buttons -->
+                        <Button fx:id="btnMyCourses"  text="My Courses"       onAction="#showMyCourses"/>
+                        <Button fx:id="btnExamRegistration" text="Exam Registration" onAction="#showExamRegistration"/>
+                        
+                        <!-- Exam statistics is always the rightmost navigation button -->
+                        <Button fx:id="btnStatistics" text="Exam Statistics"  onAction="#showStatistics"/>
+
+                        <!-- Push user info + logout to right -->
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <!-- Displays logged-in username and role as a clickable profile button -->
+                        <Button fx:id="userInfoButton" text="-" focusTraversable="false" onAction="#handleProfile" />
+
+                        <!-- Logout -->
+                        <Button text="Logout" onAction="#handleLogout"/>
+                    </children>
+
+                    <!-- Padding around toolbar elements -->
+                    <padding>
+                        <Insets top="8" right="12" bottom="8" left="12"/>
+                    </padding>
+                </HBox>
+
+                <!-- Divider between menu bar and content -->
+                <Separator/>
+            </children>
+        </VBox>
+    </top>
+
+    <!-- Central content area swapped by controller -->
+    <center>
+        <StackPane fx:id="contentArea">
+            <padding>
+                <Insets top="16" right="16" bottom="16" left="16"/>
+            </padding>
+        </StackPane>
+    </center>
+
+</BorderPane>

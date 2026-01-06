@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Author: Viktor Eliassen -->
+
+<VBox fx:id="root"
+      xmlns="http://javafx.com/javafx/21.0.0"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.CoursesController"
+      spacing="8">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <!-- Toolbar host (injected by controller via TableToolbar) -->
+    <HBox fx:id="toolbarHost" spacing="10"/>
+
+    <!-- Pager -->
+    <HBox fx:id="pagerHost" spacing="10">
+        <children>
+            <Button fx:id="btnPrev" text="Prev"/>
+            <Button fx:id="btnNext" text="Next"/>
+            <Label fx:id="pageInfoLabel" text="Page 1 of 1 (0 total)"/>
+        </children>
+    </HBox>
+
+    <!-- Courses table -->
+    <TableView fx:id="courseTable"
+               VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="codeColumn" text="Course Code"/>
+            <TableColumn fx:id="titleColumn" text="Course name"/>
+            <TableColumn fx:id="creditsColumn" text="Credits"/>
+            <TableColumn fx:id="teacherColumn" text="Teacher Username"/>
+            <TableColumn fx:id="semesterColumn" text="Semester"/>
+            <TableColumn fx:id="semesterYearColumn" text="Year"/>
+        </columns>
+    </TableView>
+</VBox>

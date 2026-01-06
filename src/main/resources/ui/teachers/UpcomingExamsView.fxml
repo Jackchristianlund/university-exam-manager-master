@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+Upcoming exams view for teachers.
+
+Responsibilities:
+- Show a simple table of upcoming exams for the logged-in teacher.
+- Columns: Course, Exam Date, Room.
+
+Notes:
+- Data loading and filtering is implemented in UpcomingExamsController.
+-->
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.UpcomingExamsController"
+      spacing="12">
+
+    <padding>
+        <Insets top="8" right="8" bottom="8" left="8"/>
+    </padding>
+
+    <children>
+        <Label text="Upcoming Exams" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+        <TableView fx:id="examTable" prefHeight="400">
+            <columns>
+                <TableColumn fx:id="courseColumn" text="Course" prefWidth="260"/>
+                <TableColumn fx:id="examDateColumn" text="Exam Date" prefWidth="160"/>
+                <TableColumn fx:id="roomColumn" text="Room" prefWidth="160"/>
+            </columns>
+        </TableView>
+    </children>
+
+</VBox>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Author: Kinga Dorota Dinter -->
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox fx:id="root"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ui.StatisticsController"
+      spacing="8">
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <!-- Toolbar host (TableToolbar injected by controller) -->
+    <HBox fx:id="toolbarHost" spacing="10" />
+
+    <!-- Pager -->
+    <HBox fx:id="pagerHost" spacing="10">
+        <children>
+            <Button fx:id="btnPrev" text="Prev" />
+            <Button fx:id="btnNext" text="Next" />
+            <Label fx:id="pageInfoLabel" text="Page 1 of 1 (0 total)" />
+        </children>
+    </HBox>
+
+    <!-- Statistics Table -->
+    <TableView fx:id="statsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCourse" text="Course" prefWidth="250"/>
+            <TableColumn fx:id="colDate" text="Exam Date" prefWidth="100"/>
+            <TableColumn fx:id="colTotal" text="Total" prefWidth="60"/>
+            <TableColumn fx:id="colA" text="A" prefWidth="50"/>
+            <TableColumn fx:id="colB" text="B" prefWidth="50"/>
+            <TableColumn fx:id="colC" text="C" prefWidth="50"/>
+            <TableColumn fx:id="colD" text="D" prefWidth="50"/>
+            <TableColumn fx:id="colE" text="E" prefWidth="50"/>
+            <TableColumn fx:id="colF" text="F" prefWidth="50"/>
+            <TableColumn fx:id="colNoGrade" text="No Grade" prefWidth="80"/>
+        </columns>
+    </TableView>
+
+</VBox>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- author: Jack Chrstian Lund-->
+
+<VBox fx:id="root"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.ExamsController"
+      spacing="8">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <!-- Toolbar host (TableToolbar injected by controller) -->
+    <HBox fx:id="toolbarHost" spacing="10" />
+
+    <!-- Pager -->
+    <HBox fx:id="pagerHost" spacing="10">
+        <children>
+            <Button fx:id="btnPrev" text="Prev" />
+            <Button fx:id="btnNext" text="Next" />
+            <Label fx:id="pageInfoLabel" text="Page 1 of 1 (0 total)" />
+        </children>
+    </HBox>
+
+    <!-- Table fills remaining vertical space like other manage tabs -->
+    <TableView fx:id="examTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="60" />
+            <TableColumn fx:id="courseColumn" text="Course" />
+            <TableColumn fx:id="roomColumn" text="Room" />
+            <TableColumn fx:id="examDateColumn" text="Exam Date" />
+        </columns>
+    </TableView>
+</VBox>
